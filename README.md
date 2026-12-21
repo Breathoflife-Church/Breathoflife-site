@@ -5,8 +5,8 @@ Live at **https://breathoflife.live** (and www.breathoflife.live).
 ## How it works
 
 - The website files live in the `public/` folder: `index.html` (the whole page) and `img/` (photos).
-- This repo is connected to Cloudflare (Worker **solitary-sea-41f2**). Every change saved to the `main` branch is published to the live site automatically, usually within a minute or two. No uploading needed.
-- `wrangler.jsonc` tells Cloudflare where the files are. Keep `"name": "solitary-sea-41f2"`. If it doesn't match the Worker's name, publishing fails.
+- This repo is connected to Cloudflare (Worker **breathoflife**). Every change saved to the `main` branch is published to the live site automatically, usually within a minute or two. No uploading needed.
+- `wrangler.jsonc` tells Cloudflare where the files are. Keep `"name": "breathoflife"`. If it doesn't match the Worker's name, publishing fails.
 
 ## How to make a change
 
@@ -14,7 +14,7 @@ Live at **https://breathoflife.live** (and www.breathoflife.live).
 
 **By hand on GitHub:** open `public/index.html`, tap the pencil (Edit), make the change, and choose **Commit changes** to `main`. To swap a photo, upload a new one into `public/img/` with the same file name.
 
-**To check it went live:** Cloudflare dashboard → Workers & Pages → solitary-sea-41f2 → Deployments. A failed build shows in red there, and the old version stays live.
+**To check it went live:** Cloudflare dashboard → Workers & Pages → breathoflife → Deployments. A failed build shows in red there, and the old version stays live.
 
 ## Where the other pieces live
 
