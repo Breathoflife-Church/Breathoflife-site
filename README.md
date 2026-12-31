@@ -26,6 +26,10 @@ Live at **https://breathoflife.live** (and www.breathoflife.live).
 | Giving | "Give" buttons link to the National Christian Foundation (NCF) giving page |
 | Mailing list | The sign-up pop-up sends to a Google Apps Script web app, which writes to a Google Sheet in the info@ Google account. The script's URL is `SIGNUP_URL` in `index.html`. |
 
+## Volunteer page
+
+`public/volunteer.html` is served at **/volunteer**. The list of teams is `TEAMS` near the bottom of that file. Sign-ups go to `SUBMIT_URL` in the same file; while that is empty the page is a preview and saves nothing, so don't publish it until it's set.
+
 ## Handing off
 
 1. GitHub: this repo is owned by the **Breathoflife-Church** account. Add the new person under Settings → Collaborators, or give them the church account login.

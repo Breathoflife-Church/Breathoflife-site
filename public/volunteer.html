@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer at Breath of Life</title>
+<meta name="description" content="Interested in serving at Breath of Life, a new church in Jensen Beach, Florida? Tell us about yourself and where you'd like to help.">
+<meta name="claude:search" content="A volunteer interest form for a new church. Visitors leave their contact details, tick the teams they would like to serve on, and say how often they are available. Ocean photo header, deep blue and sea-glass colors, serif headings. Similar to a church serve-team sign-up or connect card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071d2e);
+--bg2:light-dark(#eaf4fb,#0d2a40);
+--ink:light-dark(#0a2a40,#eef7fc);
+--soft:light-dark(#4a6275,#a9c3d6);
+--acc:light-dark(#0a7f8f,#4fd3e1);
+--edge:light-dark(#7d97a9,#5b7f99);
+--err:light-dark(#a8261c,#ffab9f);
+--deep:#0b3954;--sea:#1ab0c2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:clamp(42px,6vw,72px);line-height:1}
+h2,legend{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1}
+p{margin:0}
+
+header{color:#fff;background:linear-gradient(180deg,rgba(4,30,50,.6),rgba(4,30,50,.45) 40%,rgba(4,30,50,.8)),#0b3954 url(img/ocean-blue.jpg) center 45%/cover}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px max(5vw,16px);max-width:1340px;margin:auto}
+.logo{font:600 26px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+nav a:last-child{display:inline-flex;align-items:center;min-height:44px}
+.intro{max-width:820px;margin:auto;padding:clamp(36px,6vw,76px) 16px clamp(48px,7vw,88px)}
+.intro p{font-size:18px;max-width:54ch;margin-top:18px}
+
+main{max-width:820px;margin:auto;padding:clamp(40px,6vw,68px) 16px clamp(56px,8vw,96px)}
+fieldset{border:0;padding:0;margin:0 0 52px}
+legend{padding:0;margin-bottom:6px}
+.hint{color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.f{margin-top:20px}
+.f>label:not(.pick),.q{display:block;font-weight:500;margin-bottom:6px}
+.opt{color:var(--soft);font-weight:400}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;min-height:50px;padding:11px 14px;font:16px/1.5 "Jost",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--edge);border-radius:12px}
+textarea{min-height:110px;resize:vertical;display:block}
+input[type=checkbox],input[type=radio]{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.pick{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 0;cursor:pointer}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.teams .pick{background:var(--bg2);border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px transparent}
+.teams .pick:has(:checked){box-shadow:inset 0 0 0 2px var(--acc)}
+.teams .pick:last-child{grid-column:1/-1}
+.teams b{display:block;font-weight:600;line-height:1.35}
+.teams small{display:block;color:var(--soft);font-size:15px;line-height:1.4}
+.inline{display:flex;flex-wrap:wrap;gap:0 28px}
+.more{margin-top:18px}
+.err{color:var(--err);font-size:15px;font-weight:500;margin-top:6px}
+[aria-invalid=true]{border-color:var(--err)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border:0;border-radius:999px;background:var(--sea);color:#04263b;font:500 17px "Jost",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#2cc3d4}
+.btn:disabled{opacity:.6;cursor:default}
+.fine{color:var(--soft);font-size:15px;margin-top:18px;max-width:62ch}
+.hp{position:absolute;left:-9999px}
+#done h2{font-size:44px}
+#done p{margin:14px 0 24px;max-width:56ch}
+footer{background:#062235;color:#a9c3d6;font-size:15px;padding:32px 16px;text-align:center}
+@media(max-width:600px){
+  .teams{grid-template-columns:minmax(0,1fr)}
+  .logo{font-size:20px;letter-spacing:.16em}
+  .btn{width:100%}
+  .inline{display:block}
+}
+@media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a class="logo" href="/">Breath of Life</a><a href="/">Back to home</a></nav>
+  <div class="intro">
+    <h1>Serve with us</h1>
+    <p>We’re launching a new church in Jensen Beach, and there’s a place for you on the team. Tell us a little about yourself and we’ll reach out to talk. It takes about two minutes, and you’re not committing to anything yet.</p>
+  </div>
+</header>
+
+<main>
+<form id="vol" novalidate>
+  <fieldset>
+    <legend>About you</legend>
+    <div class="two">
+      <div class="f"><label for="v-first">First name</label><input id="v-first" name="first_name" autocomplete="given-name" maxlength="80" required></div>
+      <div class="f"><label for="v-last">Last name</label><input id="v-last" name="last_name" autocomplete="family-name" maxlength="80" required></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="v-email">Email</label><input id="v-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+      <div class="f"><label for="v-phone">Mobile phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required></div>
+    </div>
+    <label class="pick more"><input id="v-text" type="checkbox" name="text_ok" value="Yes"><span>It’s okay to text me about volunteering. <span class="opt">Optional. Message and data rates may apply. Reply STOP anytime.</span></span></label>
+    <div class="f" role="radiogroup" aria-labelledby="q-age">
+      <span class="q" id="q-age">Are you 18 or older?</span>
+      <div class="inline">
+        <label class="pick"><input id="v-age1" type="radio" name="age_group" value="18 or older" required><span>Yes</span></label>
+        <label class="pick"><input id="v-age2" type="radio" name="age_group" value="Under 18"><span>No, I’m under 18</span></label>
+      </div>
+    </div>
+    <div id="guardian" hidden>
+      <p class="hint">Great, we’d love your help. We’ll talk with your parent or guardian first.</p>
+      <div class="two">
+        <div class="f"><label for="v-gname">Parent or guardian’s name</label><input id="v-gname" name="guardian_name" maxlength="120" required></div>
+        <div class="f"><label for="v-gphone">Parent or guardian’s phone</label><input id="v-gphone" name="guardian_phone" type="tel" maxlength="30" required></div>
+      </div>
+    </div>
+    <div class="f" role="radiogroup" aria-labelledby="q-conn">
+      <span class="q" id="q-conn">Which best describes you?</span>
+      <label class="pick"><input id="v-c1" type="radio" name="connection" value="New" required><span>I’m new and just finding out about Breath of Life</span></label>
+      <label class="pick"><input id="v-c2" type="radio" name="connection" value="Connected"><span>I have come to an event</span></label>
+      <label class="pick"><input id="v-c3" type="radio" name="connection" value="Core"><span>Breath of Life is my church home</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="f-teams">
+    <legend>Where would you like to serve?</legend>
+    <p class="hint">Pick as many as you like.</p>
+    <div class="teams" id="teams"></div>
+    <div class="f" id="music" hidden><label for="v-music">What do you sing or play? <span class="opt">(optional)</span></label><input id="v-music" name="music_detail" maxlength="200"></div>
+    <p class="hint more" id="kidsnote" hidden>To keep children safe, everyone who serves with kids or youth completes an application, an interview and a background check first. We’ll walk you through it. Nothing to do now.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your availability</legend>
+    <div class="f" role="radiogroup" aria-labelledby="q-freq">
+      <span class="q" id="q-freq">How often could you serve?</span>
+      <div class="inline">
+        <label class="pick"><input id="v-f1" type="radio" name="frequency" value="Weekly" required><span>Every week</span></label>
+        <label class="pick"><input id="v-f2" type="radio" name="frequency" value="Twice a month"><span>Twice a month</span></label>
+        <label class="pick"><input id="v-f3" type="radio" name="frequency" value="Once a month"><span>Once a month</span></label>
+        <label class="pick"><input id="v-f4" type="radio" name="frequency" value="Not sure"><span>Not sure yet</span></label>
+      </div>
+    </div>
+    <div class="f" role="group" aria-labelledby="q-when">
+      <span class="q" id="q-when">When are you usually free? <span class="opt">(optional)</span></span>
+      <div class="inline">
+        <label class="pick"><input id="v-w1" type="checkbox" name="available" value="Sundays"><span>Sundays</span></label>
+        <label class="pick"><input id="v-w2" type="checkbox" name="available" value="Weekdays"><span>Weekdays</span></label>
+        <label class="pick"><input id="v-w3" type="checkbox" name="available" value="Weeknights"><span>Weeknights</span></label>
+        <label class="pick"><input id="v-w4" type="checkbox" name="available" value="Saturdays"><span>Saturdays</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="v-notes">Any skills, experience or special interests? <span class="opt">(optional)</span></label><textarea id="v-notes" name="notes" maxlength="1500"></textarea></div>
+  </fieldset>
+
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit" id="send">Send my interest</button>
+  <p class="err" id="fail" role="alert"></p>
+  <p class="fine">We’ll use this to contact you about serving. To update or remove your information, email <a href="mailto:info@breathoflife.live">info@breathoflife.live</a>.</p>
+</form>
+
+<section id="done" tabindex="-1" hidden>
+  <h2 id="done-h"></h2>
+  <p id="done-p"></p>
+  <a class="btn" href="/">Back to home</a>
+</section>
+</main>
+
+<footer>Breath of Life · Jensen Beach, Florida · <a href="mailto:info@breathoflife.live">info@breathoflife.live</a></footer>
+
+<script>
+{
+  // Where sign-ups are sent. While this is empty the page is a preview and saves nothing.
+  const SUBMIT_URL = '';
+
+  // Teams on the form. The first value is what gets saved, so keep it the same once sign-ups start.
+  const TEAMS = [
+    ['Welcome', 'Assisting new visitors'],
+    ['Hospitality', 'Coffee, food, church events'],
+    ['Setup & Teardown', 'Chairs, signs, event prep'],
+    ['Worship', 'Singing or playing an instrument'],
+    ['Sound & Media', 'Audio, slides, video, photos'],
+    ['Kids', 'Nursery through Elementary'],
+    ['Youth', 'Middle and High School'],
+    ['Prayer', 'Praying with and for others'],
+    ['Outreach', 'Serving our community'],
+    ['Communications', 'Social media, marketing, event design'],
+    ['Not sure', 'Help me find a good fit'],
+  ];
+
+  const $ = id => document.getElementById(id), form = $('vol');
+  $('teams').innerHTML = TEAMS.map(([n, d], i) =>
+    `<label class="pick"><input id="v-t${i}" type="checkbox" name="teams" value="${n}"><span><b>${n === 'Not sure' ? 'I’m not sure yet' : n}</b><small>${d}</small></span></label>`).join('');
+
+  const sync = () => {
+    const d = new FormData(form), t = d.getAll('teams'), minor = d.get('age_group') === 'Under 18';
+    $('guardian').hidden = !minor;
+    $('guardian').querySelectorAll('input').forEach(e => e.disabled = !minor);
+    $('music').hidden = $('v-music').disabled = !t.includes('Worship');
+    $('kidsnote').hidden = !t.includes('Kids') && !t.includes('Youth');
+  };
+
+  const setErr = (el, box, msg) => {
+    const id = (el.id || el.name) + '-err';
+    $(id)?.remove();
+    if (el.type !== 'radio' && el.type !== 'checkbox') el.setAttribute('aria-invalid', !!msg);
+    if (!msg) { el.removeAttribute('aria-describedby'); return; }
+    const p = document.createElement('p');
+    p.className = 'err'; p.id = id; p.textContent = msg;
+    box.append(p); el.setAttribute('aria-describedby', id);
+  };
+
+  const check = () => {
+    let first = null;
+    const test = (el, box, msg) => { setErr(el, box, msg); if (msg && !first) first = el; };
+    form.querySelectorAll('input[required]').forEach(e => {
+      const box = e.closest('.f');
+      if (e.type === 'radio') return test(e, box, form.elements[e.name].value ? '' : 'Please choose one.');
+      const v = e.value.trim(), name = box.querySelector('label').textContent.toLowerCase();
+      let msg = '';
+      if (e.disabled) msg = '';
+      else if (!v) msg = `Please add your ${name}.`;
+      else if (e.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) msg = 'That email doesn’t look complete.';
+      else if (e.type === 'tel' && v.replace(/\D/g, '').length < 10) msg = 'Please include the area code.';
+      test(e, box, msg);
+    });
+    const t = $('v-t0');
+    test(t, $('f-teams'), form.querySelector('[name=teams]:checked') ? '' : 'Please pick at least one, or “I’m not sure yet”.');
+    // Report the topmost problem on the page
+    const all = [...form.querySelectorAll('[aria-describedby$="-err"]')];
+    return all[0] || first;
+  };
+
+  let tried = false;
+  // 'input', not 'change': errors that vanish on blur move the page and swallow the next tap
+  form.addEventListener('input', () => { sync(); if (tried) check(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    tried = true; sync(); $('fail').textContent = '';
+    const bad = check();
+    if (bad) { bad.focus(); return; }
+    const d = new FormData(form), body = new URLSearchParams();
+    for (const k of new Set(d.keys())) body.set(k, d.getAll(k).map(v => v.trim()).join(', '));
+    body.set('source', 'Website volunteer form');
+    $('send').disabled = true;
+    try {
+      if (SUBMIT_URL) {
+        const r = await fetch(SUBMIT_URL, { method: 'POST', body });
+        if (!r.ok) throw new Error(r.status);
+      }
+      $('done-h').textContent = SUBMIT_URL ? `Thank you, ${d.get('first_name').trim()}!` : 'Preview only';
+      $('done-p').textContent = SUBMIT_URL
+        ? 'We got your information. Someone from Breath of Life will reach out to talk about where you’d like to serve.'
+        : 'The form works, but it isn’t connected yet, so nothing was sent or saved. Visitors will see a thank-you message here.';
+      form.hidden = true; $('done').hidden = false; form.reset(); tried = false; sync();
+      $('done').focus();
+    } catch {
+      $('fail').textContent = 'Sorry, that didn’t go through. Please try again, or email info@breathoflife.live.';
+    }
+    $('send').disabled = false;
+  });
+  addEventListener('pageshow', sync);
+  sync();
+}
+</script>
+</body>
+</html>
