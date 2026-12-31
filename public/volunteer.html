@@ -115,7 +115,7 @@ footer{background:#062235;color:#a9c3d6;font-size:15px;padding:32px 16px;text-al
     <div class="f" role="radiogroup" aria-labelledby="q-conn">
       <span class="q" id="q-conn">Which best describes you?</span>
       <label class="pick"><input id="v-c1" type="radio" name="connection" value="New" required><span>I’m new and just finding out about Breath of Life</span></label>
-      <label class="pick"><input id="v-c2" type="radio" name="connection" value="Connected"><span>I know the church or have come to something already</span></label>
+      <label class="pick"><input id="v-c2" type="radio" name="connection" value="Connected"><span>I have come to an event</span></label>
       <label class="pick"><input id="v-c3" type="radio" name="connection" value="Core"><span>Breath of Life is my church home</span></label>
     </div>
   </fieldset>
@@ -148,13 +148,13 @@ footer{background:#062235;color:#a9c3d6;font-size:15px;padding:32px 16px;text-al
         <label class="pick"><input id="v-w4" type="checkbox" name="available" value="Saturdays"><span>Saturdays</span></label>
       </div>
     </div>
-    <div class="f"><label for="v-notes">Any skills, experience or questions? <span class="opt">(optional)</span></label><textarea id="v-notes" name="notes" maxlength="1500"></textarea></div>
+    <div class="f"><label for="v-notes">Any skills, experience or special interests? <span class="opt">(optional)</span></label><textarea id="v-notes" name="notes" maxlength="1500"></textarea></div>
   </fieldset>
 
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" type="submit" id="send">Send my interest</button>
   <p class="err" id="fail" role="alert"></p>
-  <p class="fine">We’ll use this to contact you about serving, and we never sell your information. To update or remove your information, email <a href="mailto:info@breathoflife.live">info@breathoflife.live</a>.</p>
+  <p class="fine">We’ll use this to contact you about serving. To update or remove your information, email <a href="mailto:info@breathoflife.live">info@breathoflife.live</a>.</p>
 </form>
 
 <section id="done" tabindex="-1" hidden>
@@ -173,16 +173,16 @@ footer{background:#062235;color:#a9c3d6;font-size:15px;padding:32px 16px;text-al
 
   // Teams on the form. The first value is what gets saved, so keep it the same once sign-ups start.
   const TEAMS = [
-    ['Welcome', 'Greeting, parking, helping new people'],
+    ['Welcome', 'Assisting new visitors'],
     ['Hospitality', 'Coffee, food, church events'],
-    ['Setup and teardown', 'Chairs, signs, getting the room ready'],
-    ['Worship and music', 'Singing or playing an instrument'],
-    ['Sound and media', 'Audio, slides, video, photos'],
-    ['Kids', 'Nursery through elementary'],
-    ['Youth', 'Middle and high school'],
-    ['Prayer', 'Praying with and for people'],
+    ['Setup & Teardown', 'Chairs, signs, event prep'],
+    ['Worship', 'Singing or playing an instrument'],
+    ['Sound & Media', 'Audio, slides, video, photos'],
+    ['Kids', 'Nursery through Elementary'],
+    ['Youth', 'Middle and High School'],
+    ['Prayer', 'Praying with and for others'],
     ['Outreach', 'Serving our community'],
-    ['Office and communications', 'Admin, social media, design'],
+    ['Communications', 'Social media, marketing, event design'],
     ['Not sure', 'Help me find a good fit'],
   ];
 
@@ -194,7 +194,7 @@ footer{background:#062235;color:#a9c3d6;font-size:15px;padding:32px 16px;text-al
     const d = new FormData(form), t = d.getAll('teams'), minor = d.get('age_group') === 'Under 18';
     $('guardian').hidden = !minor;
     $('guardian').querySelectorAll('input').forEach(e => e.disabled = !minor);
-    $('music').hidden = $('v-music').disabled = !t.includes('Worship and music');
+    $('music').hidden = $('v-music').disabled = !t.includes('Worship');
     $('kidsnote').hidden = !t.includes('Kids') && !t.includes('Youth');
   };
 
